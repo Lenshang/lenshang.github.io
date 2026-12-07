@@ -104,19 +104,26 @@ function parseLRC(text){
 /* ---------------- 2. 场景 / 编排 ---------------- */
 /* accent:[r,g,b] 0~1 */
 const SCENES=[
-  {t:0,       name:'prologue', label:'序 · 丧钟',  accent:[.79,.64,.15], grid:0,  glitch:0,   gold:.75, star:.5,  spectrum:0,   embers:55,  zoom:1.03},
-  {t:11.703,  name:'intro',    label:'引 · 悬置',  accent:[.72,.6,.2],   grid:0,  glitch:0,   gold:.5,  star:.7,  spectrum:0,   embers:70,  zoom:1.02},
-  {t:20.082,  name:'whisper',  label:'低语',       accent:[.55,.62,.7],  grid:0,  glitch:0,   gold:0,   star:.8,  spectrum:0,   embers:80,  zoom:1.03},
-  {t:40.996,  name:'nebula',   label:'坍缩',       accent:[.35,.42,.78], grid:0,  glitch:0,   gold:0,   star:1,   spectrum:0,   embers:140, zoom:1.05},
-  {t:64.759,  name:'verse',    label:'ACT I 就位', accent:[.78,.10,.12], grid:.55,glitch:0,   gold:0,   star:.22, spectrum:.5,  embers:60,  zoom:1.03},
-  {t:106.035, name:'preburst', label:'决堤',       accent:[.92,.5,.18],  grid:.8, glitch:.15, gold:.2,  star:.2,  spectrum:.5,  embers:80,  zoom:1.06},
-  {t:117.690, name:'calm',     label:'余烬',       accent:[.8,.66,.22],  grid:0,  glitch:0,   gold:.6,  star:.6,  spectrum:.25, embers:60,  zoom:1.02},
-  {t:126.263, name:'verse2',   label:'ACT I~II',   accent:[.8,.12,.14],  grid:.4, glitch:0,   gold:.15, star:.2,  spectrum:.6,  embers:70,  zoom:1.04},
-  {t:174.051, name:'rap',      label:'ACT II 混沌',accent:[.16,.9,.9],   grid:.25,glitch:1,   gold:0,   star:0,   spectrum:.35, embers:0,   zoom:1.05},
-  {t:217.714, name:'break',    label:'换气',       accent:[.5,.5,.6],    grid:.1, glitch:.2,  gold:.2,  star:.5,  spectrum:.2,  embers:55,  zoom:1.02},
-  {t:228.400, name:'final',    label:'ACT III 丧钟',accent:[.92,.72,.25],grid:.3, glitch:0,   gold:1,   star:.4,  spectrum:.7,  embers:95,  zoom:1.05},
-  {t:269.465, name:'outro',    label:'风吹',       accent:[.8,.66,.22],  grid:0,  glitch:0,   gold:.6,  star:.6,  spectrum:0,   embers:40,  zoom:1.02},
+  {t:0,       name:'prologue', label:'序 · 丧钟',   accent:[.79,.64,.15], grid:0,  glitch:0,   gold:.75, star:.5,  spectrum:0,   embers:55,  zoom:1.03, rays:0,  slices:0,  bars:0,   meter:0,   rot:0, beat:.4},
+  {t:11.703,  name:'intro',    label:'引 · 悬置',   accent:[.72,.6,.2],   grid:0,  glitch:0,   gold:.5,  star:.7,  spectrum:0,   embers:70,  zoom:1.02, rays:0,  slices:0,  bars:0,   meter:0,   rot:0, beat:.22},
+  {t:20.082,  name:'whisper',  label:'低语',        accent:[.55,.62,.7],  grid:0,  glitch:0,   gold:0,   star:.8,  spectrum:0,   embers:80,  zoom:1.03, rays:0,  slices:0,  bars:0,   meter:0,   rot:0, beat:.3},
+  {t:40.996,  name:'build',    label:'INTRO 高潮',  accent:[.85,.12,.1],  grid:.7, glitch:.4,  gold:.15, star:.15, spectrum:0,   embers:50,  zoom:1.06, rays:.9, slices:0,  bars:.85, meter:1,   rot:0, beat:1},
+  {t:64.759,  name:'verse',    label:'ACT I 就位',  accent:[.8,.10,.12],  grid:.55,glitch:0,   gold:0,   star:.22, spectrum:0,   embers:60,  zoom:1.03, rays:0,  slices:0,  bars:.35, meter:.45, rot:0, beat:.85},
+  {t:106.035, name:'preburst', label:'决堤',        accent:[.92,.5,.18],  grid:.8, glitch:.15, gold:.2,  star:.2,  spectrum:.5,  embers:80,  zoom:1.06, rays:.5, slices:0,  bars:.4,  meter:0,   rot:0, beat:1},
+  {t:117.690, name:'calm',     label:'余烬',        accent:[.8,.66,.22],  grid:0,  glitch:0,   gold:.6,  star:.6,  spectrum:.25, embers:60,  zoom:1.02, rays:0,  slices:0,  bars:0,   meter:0,   rot:0, beat:.3},
+  {t:126.263, name:'verse2',   label:'ACT I~II',    accent:[.8,.12,.14],  grid:.4, glitch:0,   gold:.15, star:.2,  spectrum:.6,  embers:70,  zoom:1.04, rays:0,  slices:0,  bars:.4,  meter:.6,  rot:0, beat:.9},
+  {t:174.051, name:'rap',      label:'ACT II 混沌', accent:[.16,.9,.9],   grid:.25,glitch:1,   gold:0,   star:0,   spectrum:.35, embers:0,   zoom:1.05, rays:.35,slices:.7, bars:0,   meter:0,   rot:1, beat:1},
+  {t:217.714, name:'break',    label:'换气',        accent:[.5,.5,.6],    grid:.1, glitch:.2,  gold:.2,  star:.5,  spectrum:.2,  embers:55,  zoom:1.02, rays:0,  slices:0,  bars:0,   meter:0,   rot:0, beat:.3},
+  {t:228.400, name:'final',    label:'ACT III 丧钟',accent:[.92,.72,.25], grid:.3, glitch:0,   gold:1,   star:.4,  spectrum:.7,  embers:95,  zoom:1.05, rays:.4, slices:0,  bars:.3,  meter:.8,  rot:0, beat:1},
+  {t:269.465, name:'outro',    label:'风吹',        accent:[.8,.66,.22],  grid:0,  glitch:0,   gold:.6,  star:.6,  spectrum:0,   embers:40,  zoom:1.02, rays:0,  slices:0,  bars:0,   meter:0,   rot:0, beat:.3},
 ];
+/* 140 BPM · 6/4 拍:一拍 0.4286s,一小节 6 拍 2.571s */
+const BPM=140, BEAT=60/BPM, MEASURE=BEAT*6;
+const BUILD_T0=40.996, BUILD_T1=64.759;   /* INTRO 高潮 build → drop 入口 */
+let beatN=0, buildK=0, buildNext=0, dropDone=false;
+/* 每场景脉冲闪光的颜色 */
+const FLASH_COL={rap:[.45,.95,1], verse:[1,.75,.7], verse2:[1,.75,.7], build:[1,.6,.5],
+  preburst:[1,.9,.8], final:[1,.88,.66], default:[1,.96,.9]};
 const CHAPTERS=[
   {t:57.5,  act:'ACT I',   zh:'就　位', en:'TAKE YOUR POSITION, THE STAGE IS YOURS'},
   {t:173.3, act:'ACT II',  zh:'混　沌', en:'PANGU DRUNK, RAISES A TOAST TO CHAOS'},
@@ -141,6 +148,7 @@ function buildTimeline(){
     if(st==='duo'){ const p=L.text.split(' ');
       if(!(p.length===2 && p[0].length>=2 && p[1].length>=2)) st='center'; }
     L.style=st;
+    L.alt=(i%2?1:-1)*(L.text.length<=8?.1:0);   /* 短句左右交替,避免每行都死板居中 */
     const gap=L.next-L.t;
     L.dur = ({whisper:Math.min(gap*.92,5.5), whisper2:Math.min(gap*.8,6),
       center:clamp(gap*.9,2.4,7.5), duo:clamp(gap*.92,2.6,7.5),
@@ -153,9 +161,10 @@ function buildTimeline(){
 
 /* ---------------- 3. 全局状态 ---------------- */
 const S={started:false,W:2,H:2,dpr:1,t:0,cheap:false,exportMode:false,
-  cur:{grid:0,glitch:0,gold:.7,star:.5,spectrum:0,embers:55,zoom:1.03},
-  acc:[.79,.64,.15],
-  flashV:0,shake:0,fade:0,shakeX:0,shakeY:0};
+  cur:{grid:0,glitch:0,gold:.7,star:.5,spectrum:0,embers:55,zoom:1.03,rays:0,slices:0,bars:0,meter:0},
+  acc:[.79,.64,.15],flashCol:[1,.96,.9],
+  flashV:0,shake:0,fade:0,shakeX:0,shakeY:0,
+  punch:0,glowTxt:0,rot:0,effZoom:1,meterSeg:-1,meterT:-9,buildK:0};
 
 /* ---------------- 4. 音频引擎 ---------------- */
 const AudioEng={
@@ -227,7 +236,7 @@ function audioTick(dt,t){
   }
   Bands.onset*=Math.pow(.001,dt);
 }
-function sceneEnvW(L){ return ({rap:.9,verse2:.7,verse:.6,final:.8,preburst:1.2})[sceneAt(L.t).name]||.25; }
+function sceneEnvW(L){ return ({rap:.9,verse2:.7,verse:.6,final:.8,preburst:1.2,build:1})[sceneAt(L.t).name]||.25; }
 
 /* ---------------- 5. WebGL 背景 ---------------- */
 const VERT=`attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
@@ -235,7 +244,8 @@ const FRAG=`
 precision highp float;
 uniform vec2 uRes;uniform float uTime,uBass,uMid,uTreble,uEnergy;
 uniform float uGrid,uGlitch,uGold,uStar,uFlash,uFade,uZoom,uCheap;
-uniform vec2 uShake;uniform vec3 uAccent;uniform vec4 uRip[8];
+uniform float uRays,uSlices,uRot;
+uniform vec2 uShake;uniform vec3 uAccent,uFlashCol;uniform vec4 uRip[8];
 float hash(vec2 p){p=fract(p*vec2(234.34,435.345));p+=dot(p,p+34.23);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.0-2.0*f);
 float a=hash(i);float b=hash(i+vec2(1.,0.));float c=hash(i+vec2(0.,1.));float d=hash(i+vec2(1.,1.));
@@ -244,6 +254,13 @@ float fbm(vec2 p){float v=0.;float a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p=p*2
 void main(){
 vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;
 uv/=uZoom; uv+=uShake;
+float cr_=cos(uRot),sr_=sin(uRot); uv=mat2(cr_,sr_,-sr_,cr_)*uv;
+if(uSlices>.003){
+  float band=floor((uv.y+.5)*22.0);
+  float seed=floor(uTime*11.0);
+  float n1=hash(vec2(band,seed));
+  if(n1>1.0-uSlices*.5) uv.x+=(hash(vec2(band*1.7,seed+2.0))-.5)*.16*uSlices;
+}
 vec2 disp=vec2(0.);float ring=0.;
 for(int i=0;i<8;i++){
   vec4 r=uRip[i];float age=uTime-r.z;
@@ -278,10 +295,16 @@ if(uGrid>.002){
   vec2 gp=uvw*5.0;vec2 gf=abs(fract(gp-.5)-.5);
   float ln=smoothstep(.09,.015,min(gf.x,gf.y));
   col+=uAccent*ln*uGrid*(.10+.45*uBass)*exp(-length(uvw)*.9);}
+if(uRays>.003){
+  float ang=atan(uvw.y,uvw.x);
+  float rr=length(uvw);
+  float ray=pow(.5+.5*sin(ang*16.0+uTime*.6+fbm(vec2(ang*3.0,uTime*.25))*4.0),3.0);
+  col+=uAccent*ray*uRays*exp(-rr*1.1)*(.35+uBass*.9);
+}
 col+=uAccent*ring*.55+vec3(1.,.95,.85)*ring*ring*.22;
 float vg=smoothstep(1.45,.32,length(uv));
 col*=.22+.78*vg;
-col=mix(col,vec3(1.,.96,.9),clamp(uFlash,0.,1.)*.9);
+col=mix(col,clamp(uFlashCol,0.,1.),clamp(uFlash,0.,1.)*.9);
 col*=1.-clamp(uFade,0.,1.);
 col+=(hash(gl_FragCoord.xy+fract(uTime)*7.13)-.5)*.045;
 gl_FragColor=vec4(col,1.);}`;
@@ -301,7 +324,7 @@ function glInit(){
   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
   const loc=gl.getAttribLocation(pr,'a');
   gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-  for(const n of ['uRes','uTime','uBass','uMid','uTreble','uEnergy','uGrid','uGlitch','uGold','uStar','uFlash','uFade','uZoom','uCheap','uShake','uAccent'])
+  for(const n of ['uRes','uTime','uBass','uMid','uTreble','uEnergy','uGrid','uGlitch','uGold','uStar','uFlash','uFade','uZoom','uCheap','uShake','uAccent','uRays','uSlices','uRot','uFlashCol'])
     GL.u[n]=gl.getUniformLocation(pr,n);
   GL.u.uRip=gl.getUniformLocation(pr,'uRip')||gl.getUniformLocation(pr,'uRip[0]');
   GL.gl=gl; GL.ok=true;
@@ -318,9 +341,12 @@ function glDraw(){
   gl.uniform1f(u.uGrid,S.cur.grid); gl.uniform1f(u.uGlitch,S.cur.glitch);
   gl.uniform1f(u.uGold,S.cur.gold); gl.uniform1f(u.uStar,S.cur.star);
   gl.uniform1f(u.uFlash,S.flashV); gl.uniform1f(u.uFade,S.fade);
-  gl.uniform1f(u.uZoom,S.cur.zoom); gl.uniform1f(u.uCheap,S.cheap?1:0);
+  gl.uniform1f(u.uZoom,S.effZoom); gl.uniform1f(u.uCheap,S.cheap?1:0);
   gl.uniform2f(u.uShake,S.shakeX/S.H,S.shakeY/S.H);
   gl.uniform3f(u.uAccent,S.acc[0],S.acc[1],S.acc[2]);
+  gl.uniform3f(u.uFlashCol,S.flashCol[0],S.flashCol[1],S.flashCol[2]);
+  gl.uniform1f(u.uRays,S.cur.rays); gl.uniform1f(u.uSlices,S.cur.slices);
+  gl.uniform1f(u.uRot,S.rot);
   gl.uniform4fv(u.uRip,flat);
   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
 }
@@ -340,6 +366,15 @@ function spawnShard(){
   Parts.push({type:'shard',x:ltr?-40:S.W+40,y,vx:(ltr?1:-1)*rand(500,1100),vy:rand(-30,30),age:0,life:rand(.5,.9),
     col:Math.random()<.5?'rgba(40,230,230,':'rgba(255,60,160,'});
 }
+/* build 段:向心汇聚光矢(吸入感) */
+function spawnPull(n,k=1){
+  if(k<=0) return;
+  for(let i=0;i<n;i++){
+    Parts.push({type:'pull',ang:rand(Math.PI*2),r:Math.max(S.W,S.H)*.65,
+      vr:rand(160,420)*(.5+k),age:0,life:9,
+      col:Math.random()<.72?'rgba(255,80,60,':'rgba(255,225,205,'});
+  }
+}
 function addRing(x,y,maxR,colPrefix,lw,dur,delay=0){ Rings2.push({x,y,t0:S.t+delay,maxR,col:colPrefix,lw,dur}); if(Rings2.length>14) Rings2.shift(); }
 function initGlyphs(){
   if(Glyphs.length||!LYRIC_CHARS) return;
@@ -352,6 +387,11 @@ function updParts(dt,t){
     Parts.push({type:'ember',x:rand(S.W),y:S.H+12,vy:-rand(9,32),ph:rand(9),age:0,life:rand(10,18),size:rand(1,2.6)});
   if(S.cur.glitch>.4) initGlyphs();
   for(let i=Parts.length-1;i>=0;i--){ const p=Parts[i]; p.age+=dt;
+    if(p.type==='pull'){
+      p.r-=p.vr*dt; p.vr+=(900+1700*buildK)*dt;
+      if(p.r<40){ Parts.splice(i,1); }
+      continue;
+    }
     if(p.type==='spark'){ p.x+=p.vx*dt; p.y+=p.vy*dt; p.vx*=.985; p.vy=p.vy*.985+140*dt; }
     else if(p.type==='ember'){ p.y+=p.vy*dt; p.x+=Math.sin(t*.6+p.ph)*14*dt; }
     else if(p.type==='shard'){ p.x+=p.vx*dt; p.y+=p.vy*dt; }
@@ -376,6 +416,12 @@ function drawParts(t){
     } else if(p.type==='shard'){
       fx.strokeStyle=p.col+(.8*k)+')'; fx.lineWidth=1.4;
       fx.beginPath(); fx.moveTo(p.x,p.y); fx.lineTo(p.x-p.vx*.055,p.y-p.vy*.055); fx.stroke();
+    } else if(p.type==='pull'){
+      const x=S.W/2+Math.cos(p.ang)*p.r, y=S.H/2+Math.sin(p.ang)*p.r;
+      const kk=clamp(p.r/(S.W*.6),0,1);
+      fx.strokeStyle=p.col+(.75*kk)+')'; fx.lineWidth=1.6;
+      fx.beginPath(); fx.moveTo(x,y);
+      fx.lineTo(x+Math.cos(p.ang)*16,y+Math.sin(p.ang)*16); fx.stroke();
     }
   }
   for(const r of Rings2){ if(S.t<r.t0) continue;
@@ -426,7 +472,7 @@ function pushRun(R,run,size,cx,cy,trackEm,spaceEm,rot=0){
 function buildLayout(R){
   const W=S.W,H=S.H,M=R.mode; R.chars=[];
   if(M==='center'||M==='duo'||M==='bell'||M==='huge'||M==='fade'||M==='slam'){
-    let size,track,spaceEm,ff=LOOK[M].ff,y=H*.5,rot=0,ax=W/2,ay=y;
+    let size,track,spaceEm,ff=LOOK[M].ff,y=H*.5,rot=0,ax=W/2+(R.alt||0)*W,ay=y;
     if(M==='center'){ size=H*(R.text.length>13?.065:R.text.length>10?.075:.09); track=.14; spaceEm=.6; }
     else if(M==='duo'){ size=H*.085; track=.1; spaceEm=.9; }
     else if(M==='bell'){ size=H*.125; track=.12; spaceEm=1.1; }
@@ -462,7 +508,7 @@ function buildLayout(R){
   R.inDur = M==='slam'?.16 : M==='huge'?.35 : M==='fade'?.5 : .55;
 }
 function activate(L){
-  const R={t0:L.t,dur:L.dur,mode:L.style,text:L.text,chars:[],dying:0};
+  const R={t0:L.t,dur:L.dur,mode:L.style,text:L.text,chars:[],dying:0,alt:L.alt};
   buildLayout(R); A.push(R);
   const uv=scr2uv(S.W/2,S.H/2);
   if(R.mode==='huge'){
@@ -535,7 +581,7 @@ function drawLineR(R,ph,outE,dt,t){
     if(al<=0.01) continue;
     const chr=chrBase*(al);
     if(chr>1.2) drawChroma(c,x,y,al,ff,chr,rot,sc);
-    drawChar(c,x,y,al,blur,gcol,lk.glow*(M==='slam'?S.cur.glitch:1),lk.fill,ff,sc,rot);
+    drawChar(c,x,y,al,blur,gcol,lk.glow*(M==='slam'?S.cur.glitch:1)*(1+S.glowTxt*1.3),lk.fill,ff,sc*(1+S.glowTxt*.04),rot);
   }
 }
 function H30(){ return 30; }
@@ -649,6 +695,32 @@ function drawCircleText(t){
   }
   fx.globalAlpha=1;
 }
+/* 6/4 拍节拍器环:6 弧段随强拍循环点亮,起点弧为主重音 */
+function drawMeterRing(t){
+  const amt=S.cur.meter;
+  if(amt<.02) return;
+  const cx=S.W/2,cy=S.H/2,r=Math.min(S.W,S.H)*.315,TAU=Math.PI*2;
+  for(let i=0;i<6;i++){
+    const a0=i*TAU/6-Math.PI/2+.05, a1=(i+1)*TAU/6-Math.PI/2-.05;
+    const lit=(S.meterSeg===i)?Math.exp(-Math.max(0,t-S.meterT)*3.2):0;
+    fx.lineWidth=(i===0?2.6:1.5)*(1+lit);
+    fx.strokeStyle= i===0? cssAccent()+(.4*amt)+')' : `rgba(255,255,255,${(.12+lit*.85)*amt})`;
+    fx.beginPath(); fx.arc(cx,cy,r,a0,a1); fx.stroke();
+  }
+}
+/* 底部频谱柱(金属向) */
+function drawBars(){
+  const amt=S.cur.bars;
+  if(amt<.02||!Bands.freq) return;
+  const n=48,bw=S.W/n;
+  for(let i=0;i<n;i++){
+    const bi=4+Math.floor(Math.pow(i/n,1.35)*200);
+    const v=Bands.freq[Math.min(bi,Bands.freq.length-1)]/255;
+    const h=Math.pow(v,1.4)*S.H*.15*amt+1.5;
+    fx.fillStyle=cssAccent()+(.5*amt)+')';
+    fx.fillRect(i*bw+bw*.22,S.H-h-46,bw*.56,h);
+  }
+}
 function drawSpectrum(){
   const amt=S.cur.spectrum;
   if(amt<.02||!Bands.freq) return;
@@ -673,6 +745,27 @@ function drawSpectrum(){
 
 /* ---------------- 8. 时间轴 ---------------- */
 function timeline(t){
+  /* INTRO 高潮 build(41s→1:04):脉冲随 buildK 加速收紧,白热化冲向 drop */
+  if(t>=BUILD_T0&&t<BUILD_T1){
+    const interval=BEAT*(2-1.62*buildK*buildK);   /* 2 拍 → 收紧到 ~0.4 拍 */
+    if(t-buildNext>interval){ buildNext=t;
+      S.flashV=Math.min(.72,S.flashV+.09+.3*buildK);
+      addRing(S.W/2,S.H/2,S.H*(.45+.55*buildK),'rgba(255,120,90,',1.5+2*buildK,.85);
+      spawnPull(4+Math.round(9*buildK),buildK);
+      S.shake+=1.2+4.5*buildK;
+    }
+  }
+  /* drop 冲击:1:04 人声进入瞬间 */
+  if(!dropDone&&t>=BUILD_T1){
+    dropDone=true;
+    S.flashV=.92; S.shake+=20; S.punch+=.034;
+    GL.add(0,0,1.8);
+    addRing(S.W/2,S.H/2,S.H*1.3,'rgba(255,255,255,',3.2,1.1,0);
+    addRing(S.W/2,S.H/2,S.H*1.3,'rgba(255,90,70,',2.6,1.3,.16);
+    addRing(S.W/2,S.H/2,S.H*1.3,'rgba(255,160,90,',2.2,1.5,.36);
+    spawnSparks(150,S.W/2,S.H/2,1.6);
+    spawnPull(46,1);
+  }
   while(li<LINES.length&&LINES[li].t<=t){ activate(LINES[li]); li++; }
   while(ci<CHAPTERS.length&&CHAPTERS[ci].t<=t){ CH={...CHAPTERS[ci],t0:CHAPTERS[ci].t}; ci++; }
   if(!titleDone&&t>=.55){ TITLE={t0:.55}; titleDone=true; }
@@ -687,29 +780,64 @@ function onSeek(){
   ci=CHAPTERS.findIndex(c=>c.t>t); if(ci<0) ci=CHAPTERS.length;
   while(ti<TOLLS.length&&TOLLS[ti]<=t) ti++;
   titleDone=t>=.55; TITLE=titleDone?{t0:.55}:null;
+  buildNext=t; dropDone=t>=BUILD_T1; beatN=0;
   A.length=0; TR.length=0; CH=null; END_T0=-1;
   for(const L of LINES){ if(L.t<=t&&t<L.t+L.dur){
-    const R={t0:L.t,dur:L.dur,mode:L.style,text:L.text,chars:[],dying:0};
+    const R={t0:L.t,dur:L.dur,mode:L.style,text:L.text,chars:[],dying:0,alt:L.alt};
     buildLayout(R); A.push(R); } }
   for(const c of CHAPTERS){ if(c.t<=t&&t<c.t+4.4) CH={...c,t0:c.t}; }
   Parts.length=0; Rings2.length=0; GL.rips.length=0;
   S.flashV=0; S.shake=0;
 }
 
-/* 节拍事件 */
+/* 节拍事件:按强度分级的 6/4 循环 + 分场景差异化响应 */
 const Events={
   beat(s){
-    const sc=sceneAt(S.t).name;
-    const musical=(sc==='verse'||sc==='verse2'||sc==='rap'||sc==='final'||sc==='preburst'||sc==='break');
-    if(musical){
-      GL.add(rand(-.12,.12),rand(-.08,.08),.4+s*.7);
-      spawnSparks(Math.round(6+s*14),S.W/2,S.H/2,s);
-      if(s>.55&&Math.random()<.6) addRing(S.W/2,S.H/2,S.H*(.4+s*.5),cssAccent(),2,.9);
+    const sc=sceneAt(S.t), name=sc.name, amt=sc.beat??.6;
+    let strong=false;
+    if(s>0.42){                       /* 够强的拍才计入小节循环 */
+      strong=(beatN%6===0);
+      S.meterSeg=beatN%6; S.meterT=S.t;
+      beatN++;
+      if(strong) addRing(S.W/2,S.H/2,S.H*.85,'rgba(255,255,255,',1.4,.7);
     }
-    if(sc==='rap'){ for(let i=0;i<2;i++) spawnShard(); }
-    S.shake+=s*(sc==='rap'?9:4.5)*(musical?1:.4);
-    if(s>.6&&musical) S.flashV=Math.min(.6,S.flashV+s*.28);
-    S.cur.zoom+= .008*s;
+    /* 每拍通用:场景强度缩放的涟漪 */
+    if(amt>.15) GL.add(rand(-.12,.12),rand(-.08,.08),(0.2+s*.55)*amt*.7);
+    if(strong){
+      /* 下拍重音:摄像机 punch + 闪光 + 冲击环 */
+      S.punch+=.02*amt;
+      S.shake+=s*4*amt;
+      if(amt>.5){
+        addRing(S.W/2,S.H/2,S.H*(.45+s*.55),cssAccent(),2.4,.9);
+        S.flashV=Math.min(.62,S.flashV+s*.22*amt);
+      }
+    } else {
+      S.shake+=s*(name==='rap'?7:1.5)*amt;
+    }
+    switch(name){
+      case 'build':
+        S.flashV=Math.min(.7,S.flashV+(.06+.3*buildK)*s);
+        spawnPull(Math.round(3+s*8),buildK);
+        break;
+      case 'rap':
+        spawnShard();
+        if(s>.5) S.flashV=Math.min(.45,S.flashV+.14);
+        break;
+      case 'verse': case 'verse2':
+        spawnSparks(Math.round(6+s*12),S.W/2,S.H/2,s);
+        break;
+      case 'final':
+        spawnSparks(Math.round(6+s*10),S.W/2,S.H/2,s*.8);
+        if(strong) addRing(S.W/2,S.H/2,S.H*1.05,'rgba(255,205,110,',2.2,1.2);
+        break;
+      case 'whisper': case 'calm': case 'break':
+        if(s>.5) addRing(rand(S.W*.3,S.W*.7),rand(S.H*.3,S.H*.7),S.H*.24,cssAccent(),1.2,1.6);
+        break;
+      case 'intro':
+        if(s>.55) S.flashV=Math.min(.28,S.flashV+.09);
+        break;
+    }
+    if(strong&&(name==='verse'||name==='verse2'||name==='final')) S.glowTxt=1;
   },
 };
 
@@ -730,11 +858,30 @@ function frame(now){
   c.gold +=(sc.gold-c.gold)*k;  c.star  +=(sc.star-c.star)*k;
   c.spectrum+=(sc.spectrum-c.spectrum)*k;
   c.embers+=(sc.embers-c.embers)*k*.5;
+  c.rays  +=(sc.rays  -c.rays)*k;   c.slices+=(sc.slices-c.slices)*k;
+  c.bars  +=(sc.bars  -c.bars)*k;   c.meter +=(sc.meter -c.meter)*k;
   c.circ = c.circ??0;
-  const circT=({intro:.8,whisper:.35,nebula:.5})[sc.name]||0;
+  const circT=({intro:.8,whisper:.35})[sc.name]||0;
   c.circ+=(circT-c.circ)*k;
-  for(let i=0;i<3;i++) S.acc[i]+=(sc.accent[i]-S.acc[i])*k;
+  /* INTRO 高潮 build:逐渐白热化 + 抖动抬升 + 缓慢旋转 */
+  buildK=S.started?clamp((st-BUILD_T0)/(BUILD_T1-BUILD_T0),0,1):0;
+  S.buildK=buildK;
+  let accT=sc.accent, glT=sc.glitch, rotT=0;
+  if(sc.name==='build'){
+    const kk=buildK*buildK;
+    accT=[lerp(sc.accent[0],1,kk),lerp(sc.accent[1],.95,kk),lerp(sc.accent[2],.88,kk)];
+    glT=sc.glitch+.3*buildK;
+    rotT=Math.sin(st*.35)*.012*buildK;
+  } else if(sc.rot){ rotT=Math.sin(st*.6)*.014; }
+  for(let i=0;i<3;i++) S.acc[i]+=(accT[i]-S.acc[i])*k;
+  c.glitch+=(glT-c.glitch)*Math.min(1,dt*5);
+  S.rot+=(rotT-S.rot)*Math.min(1,dt*2);
+  const fcT=FLASH_COL[sc.name]||FLASH_COL.default;
+  for(let i=0;i<3;i++) S.flashCol[i]+=(fcT[i]-S.flashCol[i])*Math.min(1,dt*3);
   c.zoom+=(sc.zoom-c.zoom)*k*.5;
+  S.punch*=Math.exp(-dt*6.5);
+  S.glowTxt*=Math.exp(-dt*5);
+  S.effZoom=c.zoom+S.punch;
   /* flash / shake / fade 衰减 */
   S.flashV*=Math.exp(-dt*3.4);
   S.shake*=Math.exp(-dt*5);
@@ -763,9 +910,12 @@ function drawFX(st,dt,now){
   const t=S.started?st:S.visT;
   fx.save();
   fx.translate(S.W/2+S.shakeX,S.H/2+S.shakeY);
-  const z=S.cur.zoom; fx.scale(z,z);
+  fx.rotate(S.rot);
+  const z=S.effZoom||1; fx.scale(z,z);
   fx.translate(-S.W/2,-S.H/2);
   drawParts(t);
+  drawBars();
+  drawMeterRing(t);
   drawSpectrum();
   drawCircleText(t);
   drawTrail(S.started?st:0);
@@ -781,6 +931,13 @@ function drawFX(st,dt,now){
     drawTitle(st);
   }
   fx.restore();
+  /* build 段 BPM 角标 */
+  if(S.started&&sceneAt(st).name==='build'){
+    fx.font=FF.cap(Math.round(S.H*.02));
+    fx.textAlign='right'; fx.textBaseline='alphabetic';
+    fx.fillStyle=`rgba(255,150,120,${.25+.45*buildK})`;
+    fx.fillText('140 BPM · 6/4',S.W-26,S.H-64);
+  }
   /* 闪白(轻) + 淡入淡出 */
   if(S.flashV>.03){ fx.fillStyle=`rgba(255,244,214,${S.flashV*.26})`; fx.fillRect(0,0,S.W,S.H); }
   if(!S.started){ fx.fillStyle='rgba(0,0,0,.35)'; fx.fillRect(0,0,S.W,S.H); }

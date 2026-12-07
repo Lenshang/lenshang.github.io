@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>丧钟为我耳鸣 · PV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Noto+Sans+SC:wght@500;900&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="fx"></canvas>
+
+<div id="ui">
+  <div id="bar"><div id="fill"></div><div id="ticks"></div></div>
+  <div id="hud">
+    <span id="time">00:00</span>
+    <span id="sceneName"></span>
+    <span class="sp"></span>
+    <button id="btnPlay" title="空格 播放/暂停">⏸</button>
+    <button id="btnRe" title="R 重播">⟲</button>
+    <button id="btnFs" title="F 全屏">⛶</button>
+    <button id="btnRec" title="E 录制并导出视频">● 录制导出</button>
+  </div>
+</div>
+
+<div id="recLight"><i></i>REC <span id="recTime">00:00</span></div>
+
+<div id="boot">
+  <div class="b-en">AN ORIGINAL MUSIC PV</div>
+  <h1 id="bootTitle" data-t="丧钟为我耳鸣">丧钟为我耳鸣</h1>
+  <div class="b-sub">FOR WHOM THE BELL TOLLS</div>
+  <button id="startBtn">开 始 播 放</button>
+  <div class="b-note">建议佩戴耳机 · 全屏体验更佳<br/>支持实时录制导出视频文件(耗时=歌曲时长)</div>
+</div>
+
+<div id="toast"></div>
+<script src="main.js"></script>
+</body>
+</html>
